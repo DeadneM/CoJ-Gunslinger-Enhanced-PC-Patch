@@ -17,7 +17,7 @@ jobs:
       - name: Read and validate installer designation
         shell: pwsh
         run: |
-          $manifest = Get-Content HASHES_BUILD45.json -Raw | ConvertFrom-Json
+          $manifest = Get-Content HASHES_BUILD46.json -Raw | ConvertFrom-Json
 
           $designation = [string]$manifest.designation
           $patcher = [int]$manifest.versions.patcher

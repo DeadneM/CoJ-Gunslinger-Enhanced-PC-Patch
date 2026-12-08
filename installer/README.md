@@ -4,10 +4,10 @@ The active installer is the unified Steam + GOG patcher for the cumulative Enhan
 
 Current version designation:
 
-`v2Pv45Sv45G`
+`v3Pv46Sv45G`
 
-- patcher: **v2P**
-- Steam payload: **v45S**
+- patcher: **v3P**
+- Steam payload: **v46S**
 - GOG payload: **v45G**
 
 The installer version is independent from the game payload versions. A packaging-only change can therefore increment the patcher generation without implying that either gameplay payload changed.
@@ -19,6 +19,8 @@ The patcher hashes `CoJGunslinger.exe` and `Data0.pak` before modification.
 Accepted pairs:
 
 - exact original Steam files;
+- Steam build 26946814 with the original or v45 Data0.pak;
+- the exact Steam v45 pair;
 - exact Steam Enhanced PC Patch Build 15 files;
 - exact original GOG files;
 - exact current Steam or GOG target, detected as already installed.
@@ -27,9 +29,11 @@ Mixed, unknown or previously modified pairs are refused.
 
 ## Reconstruction
 
-The active installer embeds six compressed `COJDP1` direct deltas.
+The active installer embeds seven compressed `COJDP1` direct deltas.
 
-Supported source paths:
+Steam retail and Build 15 first reconstruct the verified Steam v45 pair, then migrate to v46. Existing v45 installations use the same migration. Build 26946814 uses a direct EXE delta and accepts either the retail or v45 Steam archive.
+
+Embedded delta targets:
 
 - Steam retail -> Steam v45
 - Steam Build 15 -> Steam v45

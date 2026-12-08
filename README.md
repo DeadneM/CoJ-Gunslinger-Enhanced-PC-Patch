@@ -11,17 +11,19 @@
 
 Source repository for the **Enhanced PC Patch** for *Call of Juarez: Gunslinger*.
 
-The current validated game payload is **Steam v45 / GOG v45**. The unified installer is now versioned independently from the game payloads.
+The current validated game payload is **Steam v46 / GOG v45**. The unified installer is now versioned independently from the game payloads.
 
 Current version designation:
 
-`v2Pv45Sv45G`
+`v3Pv46Sv45G`
 
-- `v2P` = patcher generation 2
-- `v45S` = Steam payload v45
+- `v3P` = patcher generation 3
+- `v46S` = Steam payload v45
 - `v45G` = GOG payload v45
 
 > Steam v45 and GOG v45 are binary-identical to their respective validated Build 44 gameplay references. The v45 milestone unified distribution only; it did not change the validated game-code payload.
+
+Steam v46 supports build `26946814` and retains its updated data byte. The patcher saves this Steam executable as `CoJGunslinger.exe.26946814.Backup` before patching.
 
 ## What the patch improves
 
@@ -65,6 +67,8 @@ The current validated installer logic:
 Accepted sources:
 
 - exact original Steam files;
+- Steam build 26946814 with the original or v45 Data0.pak;
+- the exact Steam v45 pair;
 - exact Steam Enhanced PC Patch Build 15 pair;
 - exact original GOG files;
 - the current validated Steam or GOG target, detected as already installed.
@@ -102,13 +106,13 @@ Format:
 
 Current designation:
 
-`v2Pv45Sv45G`
+`v3Pv46Sv45G`
 
 This prevents a packaging-only patcher revision from pretending that the Steam or GOG gameplay payload changed.
 
-The release/tag naming scheme is the full designation, so the current distribution is `v2Pv45Sv45G`. The superseded `v45` packaging release is not part of the current distribution.
+The release/tag naming scheme is the full designation, so the current distribution is `v3Pv46Sv45G`. The superseded `v45` packaging release is not part of the current distribution.
 
-## Validated v45 hashes
+## Historical v45 reference hashes
 
 ### Steam
 
@@ -124,14 +128,15 @@ The release/tag naming scheme is the full designation, so the current distributi
 | `CoJGunslinger.exe` | `c061b0cd177c04e9ae30bdd5b8693caff2c2474b8f48f8d9c7e2bcd05f817708` | `c0cc2bcb760e5b6fff9e6f0ab5e4ccf3acec5859f08f11a77339f551501a45e4` |
 | `Data0.pak` | `7c5b83bc26a703abe4a55d460b73d0248168d16e7b2998d0d6e8a45244a03e60` | `601fdb9311635352af663b7c10959b263f5650a463f4dc20f1b54b390273d62b` |
 
-See `HASHES_BUILD45.json` for the machine-readable manifest.
+See `HASHES_BUILD46.json` for the machine-readable manifest.
 
 ## Current reconstruction architecture
 
 The active installer no longer uses the historical semantic Build 15 -> Build 44 chain at runtime.
 
-It embeds **six independent direct COJDP1 deltas**:
+It embeds **seven independent direct COJDP1 deltas**:
 
+- Steam 26946814 EXE -> Steam v46 EXE (also accepts the validated v45 Data0 archive)
 - Steam retail EXE -> Steam v45 EXE
 - Steam retail Data0 -> Steam v45 Data0
 - Steam Build 15 EXE -> Steam v45 EXE
@@ -153,7 +158,7 @@ The original Steam and GOG `Data0.pak` archives both contain 1774 entries. They 
 .github/workflows/          Windows build and release workflows
 installer/                  Active unified Steam + GOG patcher source
 legacy/                     Retired reconstruction chains kept for audit/history
-HASHES_BUILD45.json         Current Steam + GOG integrity manifest
+HASHES_BUILD46.json         Current Steam + GOG integrity manifest
 docs/TECHNICAL_NOTES.md     Validated implementation and lineage notes
 release/                    Release metadata
 ```
