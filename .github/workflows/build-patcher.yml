@@ -3,11 +3,11 @@ name: Build Windows Patcher
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "test/steam-26946814"]
     paths:
       - "installer/**"
       - "release/VERSION"
-      - "HASHES_BUILD45.json"
+      - "HASHES_BUILD46.json"
       - ".github/workflows/build-patcher.yml"
 
 jobs:
@@ -23,10 +23,10 @@ jobs:
       - name: Read installer designation
         shell: pwsh
         run: |
-          $manifest = Get-Content HASHES_BUILD45.json -Raw | ConvertFrom-Json
+          $manifest = Get-Content HASHES_BUILD46.json -Raw | ConvertFrom-Json
           $designation = [string]$manifest.designation
           if ($designation -notmatch '^v\d+Pv\d+Sv\d+G$') {
-            throw "Invalid installer designation in HASHES_BUILD45.json: $designation"
+            throw "Invalid installer designation in HASHES_BUILD46.json: $designation"
           }
           $exeName = "COJ_Gunslinger_Patcher_$designation"
           "DESIGNATION=$designation" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
