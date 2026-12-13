@@ -25,7 +25,11 @@ Accepted pairs:
 - exact original GOG files;
 - exact current Steam or GOG target, detected as already installed.
 
-Mixed, unknown or previously modified pairs are refused.
+The patcher rejects file pairs outside this list.
+
+## Steam v46 validation
+
+On 13 December 2026, the maintainer confirmed successful in-game testing on Steam build `26946814`. Installation tests with both the original and v45 Steam archives produced the same verified v46 file pair.
 
 ## Reconstruction
 
@@ -35,6 +39,7 @@ Steam retail and Build 15 first reconstruct the verified Steam v45 pair, then mi
 
 Embedded delta targets:
 
+- Steam build 26946814 EXE -> Steam v46 EXE
 - Steam retail -> Steam v45
 - Steam Build 15 -> Steam v45
 - GOG retail -> GOG v45
